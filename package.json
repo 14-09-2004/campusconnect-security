@@ -1,0 +1,16 @@
+{
+  "name": "campusconnect-security",
+  "version": "1.0.0",
+  "description": "CampusConnect - CLO-2 Assignment 2 (SQL Injection + Secure File Upload)",
+  "scripts": {
+    "insecure-login": "node task1-login/insecure-login.js",
+    "secure-login": "node task1-login/secure-login.js",
+    "insecure-upload": "node task2-upload/insecure-upload.js",
+    "secure-upload": "node task2-upload/secure-upload.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.7"
+  }
+}

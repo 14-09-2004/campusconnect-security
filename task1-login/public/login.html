@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusConnect - Student Login</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f4f8;display:flex;justify-content:center;padding-top:60px}
+    .box{background:#fff;padding:30px;border-radius:8px;width:360px;box-shadow:0 2px 8px #0002}
+    h2{margin-top:0} label{display:block;margin-top:12px}
+    input{width:100%;padding:8px;margin-top:4px;box-sizing:border-box}
+    button{margin-top:18px;padding:10px;width:100%;background:#1a56db;color:#fff;border:0;border-radius:4px;cursor:pointer}
+    #result{margin-top:18px;padding:10px;border-radius:4px;display:none;white-space:pre-wrap;word-break:break-word;font-size:14px}
+    .ok{background:#d1fae5} .bad{background:#fee2e2}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>CampusConnect Login</h2>
+    <label>Username <input id="username" autocomplete="off"></label>
+    <label>Password <input id="password" type="text" autocomplete="off"></label>
+    <button onclick="login()">Login</button>
+    <div id="result"></div>
+  </div>
+<script>
+async function login() {
+  const res = await fetch('/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      username: document.getElementById('username').value,
+      password: document.getElementById('password').value
+    })
+  });
+  const data = await res.json();
+  const box = document.getElementById('result');
+  box.style.display = 'block';
+  box.className = data.success ? 'ok' : 'bad';
+  box.textContent = JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
